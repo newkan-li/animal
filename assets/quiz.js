@@ -118,7 +118,7 @@
   function render() {
     if (!exam) return;
     title.textContent = exam.title;
-    meta.textContent = paper.title + " ｜ 共 " + exam.sections.reduce(function (a, s) { return a + s.items.length; }, 0) + " 题 ｜ " + (pid === "p7" ? "按公开教材高频考点整理的原创复习题" : "答案与解析来自原卷");
+    meta.textContent = paper.title + " ｜ 共 " + exam.sections.reduce(function (a, s) { return a + s.items.length; }, 0) + " 题 ｜ " + (/^p(7|8|9|10|11|12)$/.test(pid) ? "按公开教材高频考点整理的原创复习题" : "答案与解析来自原卷");
     var wrong = [];
     exam.sections.forEach(function (s, si) {
       s.items.forEach(function (it) {
